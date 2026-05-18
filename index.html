@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GoNiTo Pelis — Subtítulos</title>
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --green:     #00AA2F;
+      --green-dim: #006B1E;
+      --green-glow:rgba(0,170,47,.18);
+      --bg:        #0A0F0A;
+      --surface:   #111811;
+      --border:    #1A2D1A;
+      --text:      #E0E0E0;
+      --muted:     #5A8A5A;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Rajdhani', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    /* Partículas de fondo */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 40% at 50% 0%, rgba(0,170,47,.07) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 30% at 80% 80%, rgba(0,170,47,.05) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--green);
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+      text-shadow: 0 0 20px rgba(0,170,47,.4);
+    }
+
+    .logo-sub {
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 6px;
+      text-transform: uppercase;
+      margin-bottom: 40px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 32px 28px;
+      width: 100%;
+      max-width: 480px;
+      position: relative;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--green), transparent);
+      border-radius: 12px 12px 0 0;
+    }
+
+    .section-label {
+      font-size: 10px;
+      color: var(--muted);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .device-id {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 22px;
+      color: var(--green);
+      letter-spacing: 3px;
+      background: rgba(0,170,47,.06);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin-bottom: 28px;
+      text-align: center;
+      word-break: break-all;
+    }
+
+    .device-id.empty {
+      color: var(--muted);
+      font-size: 13px;
+      letter-spacing: 1px;
+    }
+
+    .input-wrap {
+      position: relative;
+      margin-bottom: 8px;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      background: rgba(0,170,47,.04);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 13px;
+      padding: 14px 48px 14px 16px;
+      outline: none;
+      transition: border-color .2s, box-shadow .2s;
+    }
+    input[type="text"]::placeholder { color: var(--muted); }
+    input[type="text"]:focus {
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px rgba(0,170,47,.12);
+    }
+
+    .paste-btn {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 18px;
+      padding: 4px;
+      transition: color .2s;
+    }
+    .paste-btn:hover { color: var(--green); }
+
+    .hint {
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 24px;
+      line-height: 1.5;
+    }
+    .hint a { color: var(--green); text-decoration: none; }
+
+    .btn {
+      width: 100%;
+      background: var(--green-dim);
+      border: none;
+      border-radius: 8px;
+      color: #fff;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      padding: 14px;
+      cursor: pointer;
+      transition: background .2s, transform .1s, box-shadow .2s;
+      text-transform: uppercase;
+    }
+    .btn:hover:not(:disabled) {
+      background: var(--green);
+      box-shadow: 0 0 16px rgba(0,170,47,.3);
+    }
+    .btn:active:not(:disabled) { transform: scale(.98); }
+    .btn:disabled { opacity: .4; cursor: not-allowed; }
+
+    .status {
+      margin-top: 16px;
+      text-align: center;
+      font-size: 13px;
+      min-height: 20px;
+      font-family: 'Share Tech Mono', monospace;
+    }
+    .status.ok    { color: var(--green); }
+    .status.error { color: #ff4444; }
+    .status.wait  { color: var(--muted); }
+
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 24px 0;
+    }
+
+    .footer-hint {
+      font-size: 11px;
+      color: var(--muted);
+      text-align: center;
+      line-height: 1.6;
+      margin-top: 24px;
+    }
+
+    .spinner {
+      display: inline-block;
+      width: 12px; height: 12px;
+      border: 2px solid var(--muted);
+      border-top-color: var(--green);
+      border-radius: 50%;
+      animation: spin .7s linear infinite;
+      vertical-align: middle;
+      margin-right: 6px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+
+  <div class="logo">GONITO PELIS</div>
+  <div class="logo-sub">Subtítulos</div>
+
+  <div class="card">
+
+    <div class="section-label">Dispositivo destino</div>
+    <div class="device-id" id="deviceIdDisplay">
+      <span class="empty">Cargando ID del dispositivo…</span>
+    </div>
+
+    <div class="section-label">URL del archivo .srt</div>
+    <div class="input-wrap">
+      <input type="text" id="srtUrl" placeholder="https://…/subtitulo.srt" autocomplete="off" autocorrect="off" spellcheck="false" />
+      <button class="paste-btn" title="Pegar" onclick="pasteUrl()">📋</button>
+    </div>
+    <div class="hint">
+      Buscá el subtítulo en
+      <a href="https://www.subdivx.com" target="_blank">Subdivx</a>,
+      <a href="https://subdl.com" target="_blank">Subdl</a> u
+      <a href="https://www.opensubtitles.org" target="_blank">OpenSubtitles</a>,
+      copiá el link directo al .srt y pegalo acá.
+    </div>
+
+    <button class="btn" id="sendBtn" onclick="sendSubtitle()" disabled>
+      Enviar al Chromecast
+    </button>
+
+    <div class="status wait" id="status"></div>
+
+  </div>
+
+  <div class="footer-hint">
+    Esta página se abre al escanear el QR<br>desde GoNiTo Pelis en tu Chromecast
+  </div>
+
+<script>
+  // ── CONFIG FIREBASE ──────────────────────────────────────────────────────
+  const FB_URL    = 'https://gonito-subs-default-rtdb.firebaseio.com';
+  const FB_KEY    = 'AIzaSyCfrrTvUAVXpGcVWaTkC-lUJ7AR4zoXPos';
+
+  // ── LEER DEVICE ID DESDE LA URL ──────────────────────────────────────────
+  const params   = new URLSearchParams(window.location.search);
+  const deviceId = params.get('device') || '';
+
+  const deviceDisplay = document.getElementById('deviceIdDisplay');
+  const srtInput      = document.getElementById('srtUrl');
+  const sendBtn       = document.getElementById('sendBtn');
+  const statusEl      = document.getElementById('status');
+
+  if (deviceId) {
+    deviceDisplay.textContent = deviceId;
+    deviceDisplay.classList.remove('empty');
+    sendBtn.disabled = false;
+  } else {
+    deviceDisplay.innerHTML = '<span class="empty">Sin ID de dispositivo — escaneá el QR de la app</span>';
+  }
+
+  // ── PEGAR DESDE PORTAPAPELES ─────────────────────────────────────────────
+  async function pasteUrl() {
+    try {
+      const text = await navigator.clipboard.readText();
+      srtInput.value = text;
+    } catch(e) {
+      setStatus('No se pudo acceder al portapapeles. Pegá manualmente.', 'error');
+    }
+  }
+
+  // ── ENVIAR AL FIREBASE ────────────────────────────────────────────────────
+  async function sendSubtitle() {
+    const url = srtInput.value.trim();
+    if (!url) { setStatus('Ingresá la URL del subtítulo.', 'error'); return; }
+    if (!url.startsWith('http')) { setStatus('La URL debe empezar con http.', 'error'); return; }
+    if (!deviceId) { setStatus('Sin ID de dispositivo.', 'error'); return; }
+
+    sendBtn.disabled = true;
+    setStatus('<span class="spinner"></span>Enviando…', 'wait');
+
+    const node    = `subtitles/${deviceId}`;
+    const payload = JSON.stringify({ url, ts: Date.now() });
+    const fbUrl   = `${FB_URL}/${node}.json?auth=${FB_KEY}`;
+
+    try {
+      const res = await fetch(fbUrl, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: payload,
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      setStatus('✓ Subtítulo enviado — activando en el Chromecast…', 'ok');
+      sendBtn.disabled = false;
+    } catch(e) {
+      setStatus('Error al enviar. Verificá la conexión.', 'error');
+      sendBtn.disabled = false;
+    }
+  }
+
+  function setStatus(msg, type) {
+    statusEl.innerHTML = msg;
+    statusEl.className = `status ${type}`;
+  }
+
+  // Enter para enviar
+  srtInput.addEventListener('keydown', e => {
+    if (e.key === 'Enter') sendSubtitle();
+  });
+</script>
+
+</body>
+</html>
